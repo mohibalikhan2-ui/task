@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohib Ali Abbas Khan — Web Designer</title>
+<meta name="description" content="Mohib Ali Abbas Khan — Web Designer & Frontend Developer. Portfolio, services and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1115;
+    --surface:#171A21;
+    --surface-2:#1F232C;
+    --text:#ECEAE3;
+    --muted:#9096A2;
+    --accent:#7C5CFC;
+    --accent-2:#3ED6B5;
+    --border:#2A2E38;
+    --radius:14px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.02em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;}
+
+  .container{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--accent-2);
+    margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"";width:16px;height:1px;background:var(--accent-2);}
+  section{padding:100px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,4vw,38px);}
+  .section-head p{color:var(--muted);margin-top:12px;font-size:16px;}
+
+  /* ===== reveal on scroll ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(15,17,21,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    max-width:1120px;margin:0 auto;padding:18px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'JetBrains Mono',monospace;
+    font-size:18px;font-weight:600;
+    color:var(--text);
+  }
+  .logo span{color:var(--accent-2);}
+  .nav-links{display:flex;gap:32px;}
+  .nav-links a{
+    font-size:14px;color:var(--muted);
+    position:relative;padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{color:var(--text);}
+  .nav-links a.active::after{
+    content:"";position:absolute;left:0;bottom:-4px;
+    width:100%;height:2px;background:var(--accent);
+  }
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    background:var(--accent);
+    color:#fff;
+    padding:9px 18px;
+    border-radius:8px;
+    border:none;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover{background:#6a4ff0;transform:translateY(-1px);}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;}
+  .burger span{width:22px;height:2px;background:var(--text);display:block;transition:.25s;}
+  .mobile-menu{
+    display:none;
+    flex-direction:column;
+    gap:0;
+    background:var(--surface);
+    border-top:1px solid var(--border);
+  }
+  .mobile-menu a{
+    padding:16px 24px;border-bottom:1px solid var(--border);
+    color:var(--muted);font-size:15px;
+  }
+  .mobile-menu.open{display:flex;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:170px 0 100px;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--accent-2);font-size:14px;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .status-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--accent-2);
+    box-shadow:0 0 0 0 rgba(62,214,181,.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(62,214,181,.5);}
+    70%{box-shadow:0 0 0 8px rgba(62,214,181,0);}
+    100%{box-shadow:0 0 0 0 rgba(62,214,181,0);}
+  }
+  .hero h1{
+    font-size:clamp(36px,5.2vw,58px);
+    line-height:1.08;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--accent-2);}
+  .hero p.lead{
+    color:var(--muted);font-size:17px;max-width:480px;margin-bottom:32px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 24px;border-radius:9px;font-size:14.5px;font-weight:500;
+    display:inline-flex;align-items:center;gap:8px;transition:.2s ease;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent-2);color:#0F1115;font-weight:600;}
+  .btn-primary:hover{background:#5fe4c6;transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-2);}
+
+  /* code editor card */
+  .editor{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+  }
+  .editor-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.red{background:#FF5F57;}
+  .dot.yellow{background:#FEBC2E;}
+  .dot.green{background:#28C840;}
+  .editor-file{
+    margin-left:12px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);
+  }
+  .editor-body{
+    padding:24px 22px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13.5px;
+    line-height:1.9;
+  }
+  .editor-body .ln{color:#4A5063;display:inline-block;width:22px;user-select:none;}
+  .tok-key{color:#7DD3FC;}
+  .tok-str{color:var(--accent-2);}
+  .tok-punc{color:var(--muted);}
+  .tok-kw{color:var(--accent);}
+  .tok-com{color:#5B6272;}
+  .cursor{
+    display:inline-block;width:7px;height:15px;background:var(--accent-2);
+    vertical-align:middle;animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .photo-slot{
+    margin-top:18px;
+    border:1.5px dashed var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    display:flex;align-items:center;gap:14px;
+    background:var(--surface);
+  }
+  .photo-circle{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);flex-shrink:0;
+    border:1px solid var(--border);
+  }
+  .photo-slot p{font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+  /* clients strip removed for simplicity - replaced with tech stack strip */
+  .stack-strip{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    padding:26px 0;
+  }
+  .stack-strip .container{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;
+  }
+  .stack-strip .label{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);
+    letter-spacing:.05em;
+  }
+  .stack-items{display:flex;gap:28px;flex-wrap:wrap;}
+  .stack-items span{
+    font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text);
+    opacity:.75;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:56px;align-items:start;}
+  .about-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;
+  }
+  .about-card h3{font-size:16px;margin-bottom:6px;}
+  .about-card p{color:var(--muted);font-size:14px;}
+  .stat-row{display:flex;gap:0;margin-top:20px;border-top:1px solid var(--border);}
+  .stat{flex:1;padding-top:18px;}
+  .stat b{font-size:26px;font-family:'Space Grotesk',sans-serif;display:block;color:var(--accent-2);}
+  .stat span{font-size:12.5px;color:var(--muted);}
+  .about-text p{color:var(--muted);margin-bottom:16px;font-size:15.5px;}
+  .about-text strong{color:var(--text);}
+
+  /* ===== SKILLS ===== */
+  .skills-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  .skill-chip{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:18px 16px;
+    transition:.2s ease;
+  }
+  .skill-chip:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .skill-chip .pct{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-2);float:right;}
+  .skill-chip h4{font-size:14.5px;margin-bottom:10px;}
+  .bar{height:4px;background:var(--surface-2);border-radius:4px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:4px;}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .service-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px 24px;transition:.25s ease;
+  }
+  .service-card:hover{border-color:var(--accent-2);transform:translateY(-4px);}
+  .service-num{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);margin-bottom:16px;}
+  .service-card h3{font-size:18px;margin-bottom:10px;}
+  .service-card p{color:var(--muted);font-size:14px;}
+
+  /* ===== PROJECTS ===== */
+  .filter-row{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+  .filter-btn{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    padding:9px 16px;border-radius:20px;border:1px solid var(--border);
+    background:transparent;color:var(--muted);
+  }
+  .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .project-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;transition:.25s ease;
+  }
+  .project-card:hover{border-color:var(--accent);}
+  .project-thumb{
+    height:180px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(255,255,255,.85);
+    position:relative;
+  }
+  .project-thumb::after{
+    content:"< / >";
+    font-size:34px;font-weight:600;color:rgba(255,255,255,.35);
+  }
+  .thumb-1{background:linear-gradient(135deg,#7C5CFC,#4c37a8);}
+  .thumb-2{background:linear-gradient(135deg,#3ED6B5,#1f8f78);}
+  .thumb-3{background:linear-gradient(135deg,#FF7A59,#b04b31);}
+  .thumb-4{background:linear-gradient(135deg,#5C9CFC,#2f5aa8);}
+  .project-info{padding:20px;}
+  .project-tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent-2);margin-bottom:8px;display:block;}
+  .project-info h3{font-size:16.5px;margin-bottom:8px;}
+  .project-info p{color:var(--muted);font-size:13.5px;}
+
+  /* ===== RESUME ===== */
+  .resume-box{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:40px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;
+  }
+  .resume-box p{color:var(--muted);max-width:520px;font-size:15px;}
+  .resume-box h3{margin-bottom:10px;font-size:20px;}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:50px;}
+  .contact-info-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:30px;
+  }
+  .contact-row{
+    display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);
+  }
+  .contact-row:last-of-type{border-bottom:none;}
+  .icon-box{
+    width:38px;height:38px;border-radius:9px;background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent-2);
+  }
+  .contact-row .lbl{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+  .contact-row .val{font-size:15px;margin-top:2px;}
+  .copy-btn{
+    margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+    background:var(--surface-2);border:1px solid var(--border);color:var(--muted);
+    padding:6px 10px;border-radius:6px;
+  }
+  .copy-btn:hover{color:var(--accent-2);border-color:var(--accent-2);}
+
+  .form-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:30px;
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field{display:flex;flex-direction:column;gap:7px;}
+  .field label{font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+  .field input, .field textarea{
+    background:var(--surface-2);border:1px solid var(--border);border-radius:8px;
+    padding:12px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;
+    resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--accent-2);outline:none;}
+  .form-note{font-size:12px;color:var(--muted);margin-top:12px;}
+  .form-submit{width:100%;justify-content:center;margin-top:6px;}
+
+  footer{
+    border-top:1px solid var(--border);padding:32px 0;
+  }
+  footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer p{font-size:13px;color:var(--muted);}
+  .back-top{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);
+    border:1px solid var(--border);padding:8px 14px;border-radius:8px;
+  }
+  .back-top:hover{color:var(--accent-2);border-color:var(--accent-2);}
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:1fr;padding-top:150px;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .resume-box{grid-template-columns:1fr;text-align:left;}
+  }
+  @media (max-width:680px){
+    .nav-links, .nav-cta{display:none;}
+    .burger{display:flex;}
+    .services-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .field-row{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" class="logo">&lt;Mohib<span>/</span>&gt;</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#resume" class="nav-link">Resume</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="home" style="padding-bottom:0;">
+  <div class="container hero">
+    <div>
+      <div class="hero-eyebrow"><span class="status-dot"></span>AVAILABLE FOR FREELANCE WORK</div>
+      <h1>Building clean, fast &amp; <span class="accent">responsive</span> websites that work.</h1>
+      <p class="lead">Hi, I'm Mohib Ali Abbas Khan — a Web Designer focused on turning ideas into simple, functional, and good-looking websites for real businesses.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a Project →</a>
+        <a href="#projects" class="btn btn-ghost">View Work</a>
+      </div>
+
+      <div class="photo-slot">
+        <div class="photo-circle" id="photoSlot">
+          <!-- Apni picture yahan lagayen: is div ka background-image set kar dein, ya <img> tag daal dein -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        </div>
+        <p>photo slot — apni tasveer yahan add karein (256×256px recommended)</p>
+      </div>
+    </div>
+
+    <div class="editor">
+      <div class="editor-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="editor-file">mohib.js</span>
+      </div>
+      <div class="editor-body">
+        <div><span class="ln">1</span><span class="tok-kw">const</span> <span class="tok-key">designer</span> <span class="tok-punc">= {</span></div>
+        <div><span class="ln">2</span>&nbsp;&nbsp;name: <span class="tok-str">"Mohib Ali Abbas Khan"</span><span class="tok-punc">,</span></div>
+        <div><span class="ln">3</span>&nbsp;&nbsp;role: <span class="tok-str">"Web Designer"</span><span class="tok-punc">,</span></div>
+        <div><span class="ln">4</span>&nbsp;&nbsp;based_in: <span class="tok-str">"Pakistan"</span><span class="tok-punc">,</span></div>
+        <div><span class="ln">5</span>&nbsp;&nbsp;stack: <span class="tok-punc">[</span><span class="tok-str">"HTML5"</span><span class="tok-punc">,</span> <span class="tok-str">"CSS3"</span><span class="tok-punc">,</span> <span class="tok-str">"JS"</span><span class="tok-punc">,</span> <span class="tok-str">"Tailwind"</span><span class="tok-punc">],</span></div>
+        <div><span class="ln">6</span>&nbsp;&nbsp;<span class="tok-com">// let's build something great</span></div>
+        <div><span class="ln">7</span>&nbsp;&nbsp;status: <span class="tok-str">"open_to_work"</span><span class="cursor"></span></div>
+        <div><span class="ln">8</span><span class="tok-punc">};</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stack-strip">
+  <div class="container">
+    <span class="label">CORE STACK</span>
+    <div class="stack-items">
+      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Tailwind CSS</span><span>Figma</span><span>WordPress</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">$ whoami</div>
+      <h2>A bit about my work</h2>
+      <p>I design and build websites that are simple to use, quick to load, and easy for clients to manage — without unnecessary complexity.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <h3>Mohib Ali Abbas Khan</h3>
+        <p>Web Designer &amp; Frontend Developer</p>
+        <div class="stat-row">
+          <div class="stat"><b>20+</b><span>Projects Built</span></div>
+          <div class="stat"><b>100%</b><span>Responsive Focus</span></div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p>I focus on <strong>clean layouts, readable typography, and fast-loading pages</strong> — the fundamentals that make a website actually work for the people using it, not just look good in a screenshot.</p>
+        <p>Every project starts with understanding what the site needs to do — get more customers, showcase work, or sell a product — and the design is built around that goal, from the first sketch to the final line of code.</p>
+        <p>Currently taking on freelance projects for businesses and individuals who want a website that is <strong>simple, professional, and functional.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">$ skills --list</div>
+      <h2>What I work with</h2>
+      <p>Tools and technologies I use to design and build websites end to end.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-chip reveal"><span class="pct">95%</span><h4>HTML5</h4><div class="bar"><i style="width:95%"></i></div></div>
+      <div class="skill-chip reveal"><span class="pct">90%</span><h4>CSS3 / Tailwind</h4><div class="bar"><i style="width:90%"></i></div></div>
+      <div class="skill-chip reveal"><span class="pct">80%</span><h4>JavaScript</h4><div class="bar"><i style="width:80%"></i></div></div>
+      <div class="skill-chip reveal"><span class="pct">85%</span><h4>Responsive Design</h4><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="skill-chip reveal"><span class="pct">75%</span><h4>UI / UX (Figma)</h4><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="skill-chip reveal"><span class="pct">70%</span><h4>WordPress</h4><div class="bar"><i style="width:70%"></i></div></div>
+      <div class="skill-chip reveal"><span class="pct">65%</span><h4>SEO Basics</h4><div class="bar"><i style="width:65%"></i></div></div>
+      <div class="skill-chip reveal"><span class="pct">60%</span><h4>React (Basics)</h4><div class="bar"><i style="width:60%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">$ services --offered</div>
+      <h2>How I can help</h2>
+      <p>From a single landing page to a complete multi-page website.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <h3>Website Design</h3>
+        <p>Custom-designed, responsive websites built around your brand and content — not a generic template.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <h3>Landing Pages</h3>
+        <p>Focused, fast-loading landing pages built for a single goal: getting the visitor to take action.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <h3>Website Redesign</h3>
+        <p>Refreshing an outdated site with a modern layout, better speed, and improved mobile experience.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <h3>WordPress Sites</h3>
+        <p>CMS-based websites so you can update text, images, and pages yourself without touching code.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <h3>UI / UX Design</h3>
+        <p>Wireframes and prototypes in Figma before development, so the design is right before it's built.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <h3>Maintenance</h3>
+        <p>Ongoing fixes, content updates, and performance tuning to keep an existing site running smoothly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">$ projects --recent</div>
+      <h2>Selected work</h2>
+      <p>A few examples of the kind of websites I build. Replace these with your own project screenshots.</p>
+    </div>
+
+    <div class="filter-row reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Websites</button>
+      <button class="filter-btn" data-filter="landing">Landing Pages</button>
+      <button class="filter-btn" data-filter="ui">UI Design</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      <div class="project-card reveal" data-cat="web">
+        <div class="project-thumb thumb-1"></div>
+        <div class="project-info">
+          <span class="project-tag">WEBSITE</span>
+          <h3>Restaurant Booking Website</h3>
+          <p>A responsive site for browsing a menu and booking a table online.</p>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="landing">
+        <div class="project-thumb thumb-2"></div>
+        <div class="project-info">
+          <span class="project-tag">LANDING PAGE</span>
+          <h3>Fitness Campaign Landing Page</h3>
+          <p>A conversion-focused page built for a summer fitness promotion.</p>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="ui">
+        <div class="project-thumb thumb-3"></div>
+        <div class="project-info">
+          <span class="project-tag">UI DESIGN</span>
+          <h3>E-Commerce Store UI</h3>
+          <p>Product listing and checkout flow designed for a small online store.</p>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="web">
+        <div class="project-thumb thumb-4"></div>
+        <div class="project-info">
+          <span class="project-tag">WEBSITE</span>
+          <h3>Portfolio Template Redesign</h3>
+          <p>Rebuilt an outdated portfolio layout with a faster, cleaner design.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESUME ===== -->
+<section id="resume">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">$ resume --view</div>
+      <h2>Resume</h2>
+    </div>
+    <div class="resume-box reveal">
+      <div>
+        <h3>Currently open to freelance &amp; full-time roles</h3>
+        <p>Building modern, responsive websites with a focus on clean code and usable design. Download my resume for full experience, education, and project details.</p>
+      </div>
+      <a href="#" class="btn btn-primary" id="resumeBtn">Download CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">$ contact --send</div>
+      <h2>Let's work together</h2>
+      <p>Have a project in mind? Send a message or reach out directly on WhatsApp.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info-card reveal">
+        <div class="contact-row">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="lbl">PHONE</div>
+            <div class="val">0333 3200816</div>
+          </div>
+          <button class="copy-btn" id="copyPhoneBtn">Copy</button>
+        </div>
+        <div class="contact-row">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 3.5a4.95 4.95 0 0 1 7 7L12 23 2 13l7.5-7.5"/></svg>
+          </div>
+          <div>
+            <div class="lbl">WHATSAPP</div>
+            <div class="val">Chat directly</div>
+          </div>
+          <a href="https://wa.me/923333200816" target="_blank" rel="noopener" class="copy-btn">Open</a>
+        </div>
+        <div class="contact-row">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          </div>
+          <div>
+            <div class="lbl">EMAIL</div>
+            <div class="val">WebDeveloprs@email.com</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="lbl">LOCATION</div>
+            <div class="val">Pakistan</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="contactForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Your first name" required>
+            </div>
+            <div class="field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Your last name">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="phone">Your Phone / Email</label>
+            <input type="text" id="phone" placeholder="03XX XXXXXXX or email" required>
+          </div>
+          <div class="field" style="margin-bottom:16px;">
+            <label for="msg">Message</label>
+            <textarea id="msg" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Send via WhatsApp →</button>
+          <p class="form-note">This opens WhatsApp with your message pre-filled to 0333 3200816.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> Mohib Ali Abbas Khan. All rights reserved.</p>
+    <a href="#home" class="back-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu toggle
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    const expanded = mobileMenu.classList.contains('open');
+    burger.setAttribute('aria-expanded', expanded);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 120;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Project filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        const show = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Copy phone number
+  const copyBtn = document.getElementById('copyPhoneBtn');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText('03333200816').then(() => {
+      const original = copyBtn.textContent;
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => copyBtn.textContent = original, 1500);
+    });
+  });
+
+  // Contact form -> WhatsApp
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fname = document.getElementById('fname').value;
+    const lname = document.getElementById('lname').value;
+    const contact = document.getElementById('phone').value;
+    const msg = document.getElementById('msg').value;
+    const text = `Hello, my name is ${fname} ${lname}.%0AContact: ${contact}%0AMessage: ${msg}`;
+    window.open(`https://wa.me/923333200816?text=${text}`, '_blank');
+  });
+
+  // Resume button placeholder
+  document.getElementById('resumeBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    alert('Apni CV/Resume PDF ka link is button ke href mein add kar dein.');
+  });
+</script>
+
+</body>
+</html>
